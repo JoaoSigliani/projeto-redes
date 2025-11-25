@@ -1,0 +1,112 @@
+:root{
+    --accent:#2b6cb0;
+    --muted:#666;
+    --bg:#f7f7f7;
+    --card:#fff;
+}
+body{
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    margin:20px;
+    background:var(--bg);
+    color:#111;
+    -webkit-font-smoothing:antialiased;
+}
+.container{
+    max-width:1000px;
+    margin:0 auto;
+    background:var(--card);
+    border-radius:10px;
+    padding:18px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.08);
+}
+header{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:10px;
+}
+header img.mock {
+    width:90px;
+    height:90px;
+    object-fit:contain;
+    border-radius:6px;
+    background:#fff;
+    border:1px solid #eee;
+    padding:8px;
+}
+header .title{
+    flex:1;
+}
+header h1{
+    margin:0;
+    font-size:20px;
+}
+header p{
+    margin:4px 0 0 0;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.chart-area{
+    background:#fff;
+    border-radius:8px;
+    padding:12px;
+    border:1px solid #eee;
+}
+
+.controls{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:12px;
+    gap:12px;
+}
+
+.controls .status{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.values{
+    display:flex;
+    gap:16px;
+    align-items:center;
+}
+
+.value-box{
+    background:#fafafa;
+    border:1px solid #eee;
+    padding:10px 14px;
+    border-radius:8px;
+    text-align:center;
+    min-width:150px;
+}
+.value-box .label{font-size:12px;color:var(--muted);}
+.value-box .num{font-size:18px;font-weight:600;color:var(--accent);}
+
+button {
+    background:var(--accent);
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer;
+}
+button.secondary{
+    background:#e2e8f0;
+    color:#111;
+}
+
+footer{
+    display:flex;
+    justify-content:space-between;
+    margin-top:14px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+@media (max-width:640px){
+    header{flex-direction:column;align-items:flex-start;gap:8px}
+    .controls{flex-direction:column;align-items:stretch}
+    .values{flex-direction:column;align-items:flex-start}
+}

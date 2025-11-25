@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+  <title>MikroTik Bandwidth Monitor - Tempo Real</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <!-- Chart.js-->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+      <div class="container">
+    <header>
+      <div class="title">
+        <h1>MikroTik Bandwidth Monitor</h1>
+        <p>IP: <strong id="server-ip">Desconhecido</strong> — Interface: <strong id="interface">Desconhecido</strong></p>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:12px;color:var(--muted)">Última leitura</div>
+        <div id="last-read" style="font-weight:600">--:--:--</div>
+      </div>
+    </header>
+
+    <div class="chart-area">
+      <canvas id="bwChart" height="200"></canvas>
+    </div>
+
+    <div class="controls">
+      <div class="status">
+        Status: <span id="status-text">Desconectado</span>
+      </div>
+
+      <div class="values">
+        <div class="value-box">
+          <div class="label">Download</div>
+          <div class="num" id="download-num">-- bps</div>
+          <div style="font-size:12px;color:var(--muted)" id="download-metric">-- Mbps</div>
+        </div>
+
+        <div class="value-box">
+          <div class="label">Upload</div>
+          <div class="num" id="upload-num">-- bps</div>
+          <div style="font-size:12px;color:var(--muted)" id="upload-metric">-- Mbps</div>
+        </div>
+
+        <button id="pauseBtn" class="secondary">Pausar</button>
+      </div>
+    </div>
+
+    <footer>
+      <div>Última leitura: <span id="last-read-footer">--:--:--</span></div>
+    </footer>
+  </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -13,7 +13,7 @@ from pysnmp.hlapi.asyncio import (
 MIKROTIK_HOST = "192.168.1.87"
 SNMP_COMMUNITY = "private"
 
-# OIDs para interface 2
+# OIDs para interface ether1
 IF_IN_OCTETS = "1.3.6.1.2.1.2.2.1.10.2"
 IF_OUT_OCTETS = "1.3.6.1.2.1.2.2.1.16.2"
 
@@ -33,7 +33,10 @@ async def get_snmp_value(oid):
         return None
 
     for name, val in var_binds:
-        return int(val)
+        try:
+            return int(val)
+        except:
+            return str(val)
 
 async def get_bandwidth():
     rx1 = await get_snmp_value(IF_IN_OCTETS)
@@ -48,9 +51,16 @@ async def get_bandwidth():
     tx_bps = (tx2 - tx1) * 8
 
     return {
+        "mikrotik_ip": MIKROTIK_HOST,
+        "interface": await get_interface_name(2),
         "download_bps": round(rx_bps),
         "upload_bps": round(tx_bps)
     }
+    
+async def get_interface_name(index):
+    oid = f"1.3.6.1.2.1.2.2.1.2.{index}"
+    name = await get_snmp_value(oid)
+    return name
 
 async def handle_request(request):
     data = await get_bandwidth()
