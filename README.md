@@ -1,1 +1,5 @@
-Projeto da disciplina de redes para consulta de largura de banda das interfaces de rede de um MikroTik
+Projeto da disciplina de redes 2 para consulta de largura de banda das interfaces de rede de um MikroTik
+
+codigo para testar o download 
+
+/tool fetch url="http://speedtest.tele2.net/1GB.zip"
